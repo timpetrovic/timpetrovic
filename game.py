@@ -37,12 +37,12 @@ print("Igralec: ", *igralec)
 
 
 while True:
-    ukaz = input("ukaz:")
+    ukaz = input("ukaz:").lower()
 
-    if ukaz.lower() != "h" or "s":
+    if ukaz not in ["h", "s"]:
         print("Napačen ukaz!")
 
-    if ukaz.lower() == "h":
+    if ukaz == "h":
         igralec.append(random.choice(t))
         print("Hiša: ", *hisa)
         print("Ti:   ", *igralec)
@@ -53,7 +53,7 @@ while True:
             print("ZMAGAL SI!!! :)")
             exit()
 
-    elif ukaz.lower() == "s":
+    elif ukaz == "s":
         hisa.append(random.choice(t))
         print("Hiša: ", *hisa)
         print("Ti:   ", *igralec)
